@@ -265,10 +265,137 @@
       footer.dash-footer .dot { background: var(--teal); box-shadow: none; }
 
       .home-footer { margin-top: 40px; color: var(--faint); font-size: 13px; font-weight: 600; }
+
+      .is-hidden { display: none !important; }
+
+      /* ---------- Login gate ---------- */
+      #view-login { min-height: 100vh; display: grid; place-items: center; padding: 28px 16px; }
+      .login-card {
+        width: 100%; max-width: 400px;
+        background: linear-gradient(160deg, var(--panel-2), var(--panel));
+        border: 1px solid var(--line); border-radius: 22px;
+        padding: 34px 28px 30px; text-align: center;
+      }
+      .login-lock {
+        width: 60px; height: 60px; margin: 0 auto 16px; border-radius: 16px;
+        background: var(--teal-dim); color: var(--teal);
+        display: grid; place-items: center;
+      }
+      .login-title { font-size: 26px; font-weight: 900; letter-spacing: 0.06em; margin: 0; text-transform: uppercase; }
+      .login-title .accent { color: var(--teal); }
+      .login-sub { color: var(--muted); font-size: 14px; font-weight: 600; margin: 6px 0 24px; }
+      .field { display: block; text-align: left; margin-bottom: 14px; }
+      .field > span {
+        display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em;
+        text-transform: uppercase; color: var(--faint); margin-bottom: 7px;
+      }
+      .field input, .field select {
+        width: 100%; background: var(--bg-2); border: 1px solid var(--line-strong);
+        border-radius: 12px; padding: 13px 14px; color: var(--text);
+        font: inherit; font-size: 15px; min-height: 48px;
+      }
+      .field input:focus, .field select:focus { outline: none; border-color: var(--teal); }
+      .login-error { color: var(--red); font-size: 14px; font-weight: 700; margin: 2px 0 12px; text-align: left; }
+      .login-btn {
+        width: 100%; background: var(--teal); color: #06231b; border: none;
+        border-radius: 12px; padding: 14px; font-size: 16px; font-weight: 800;
+        cursor: pointer; min-height: 50px; margin-top: 4px;
+      }
+      .login-btn:hover { filter: brightness(1.08); }
+
+      /* ---------- Session bar ---------- */
+      .session-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 20px; }
+      .session-user { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14.5px; min-width: 0; }
+      .session-avatar {
+        width: 36px; height: 36px; border-radius: 50%; flex: none;
+        background: var(--teal-dim); color: var(--teal);
+        display: grid; place-items: center; font-weight: 800; font-size: 14px;
+      }
+      .session-user small { color: var(--muted); font-weight: 600; display: block; font-size: 12.5px; }
+      .session-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+      .session-btn {
+        background: var(--panel); border: 1px solid var(--line); color: var(--text);
+        border-radius: 10px; padding: 9px 14px; font-size: 13.5px; font-weight: 700;
+        cursor: pointer; min-height: 40px;
+      }
+      .session-btn:hover { border-color: var(--teal); }
+
+      /* ---------- Admin ---------- */
+      .admin-open-btn {
+        display: block; width: 100%; text-align: left; cursor: pointer;
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px 20px; color: var(--text); font-size: 15.5px; font-weight: 700; min-height: 44px;
+      }
+      .admin-open-btn:hover { border-color: var(--teal); }
+      .admin-open-btn .go { float: right; color: var(--teal); font-weight: 800; }
+      .users-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+      .users-table th {
+        text-align: left; color: var(--faint); font-size: 12px; font-weight: 700;
+        letter-spacing: 0.06em; text-transform: uppercase;
+        padding: 8px 10px; border-bottom: 1px solid var(--line-strong);
+      }
+      .users-table td { padding: 13px 10px; border-bottom: 1px solid var(--line); color: var(--muted); font-weight: 600; vertical-align: top; }
+      .users-table tr:last-child td { border-bottom: none; }
+      .users-table td:first-child { color: var(--text); font-weight: 800; }
+      .form-note {
+        color: var(--muted); font-size: 13.5px; line-height: 1.55;
+        background: var(--yellow-dim); border-radius: 12px; padding: 14px 16px; margin: 0 0 18px;
+      }
+      .form-btn {
+        background: var(--teal); color: #06231b; border: none; border-radius: 12px;
+        padding: 13px 22px; font-size: 15px; font-weight: 800; cursor: pointer; min-height: 48px;
+      }
+      .form-btn:hover { filter: brightness(1.08); }
+      .request-out {
+        width: 100%; min-height: 132px; background: var(--bg-2);
+        border: 1px solid var(--line-strong); border-radius: 12px; color: var(--text);
+        font: inherit; font-size: 14px; line-height: 1.55; padding: 14px; resize: vertical;
+      }
+      .request-out:focus { outline: none; border-color: var(--teal); }
+      .copy-btn {
+        background: var(--panel-2); border: 1px solid var(--line); color: var(--text);
+        border-radius: 10px; padding: 10px 16px; font-size: 13.5px; font-weight: 700;
+        cursor: pointer; min-height: 42px; margin-top: 10px;
+      }
+      .copy-btn:hover { border-color: var(--teal); }
+      .au-error { color: var(--red); font-size: 14px; font-weight: 700; margin: 0 0 12px; }
     </style>
   </head>
   <body>
-    <div class="wrap">
+    <!-- ================= LOGIN (первый экран) ================= -->
+    <section id="view-login" aria-label="Вход в Toshi Marketing">
+      <form class="login-card" id="login-form" novalidate>
+        <div class="login-lock" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path><circle cx="12" cy="16" r="1.6" fill="currentColor" stroke="none"></circle></svg>
+        </div>
+        <h1 class="login-title">Toshi <span class="accent">Marketing</span></h1>
+        <p class="login-sub">Вход для владельца и команды</p>
+        <label class="field">
+          <span>Логин</span>
+          <input id="login-username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" />
+        </label>
+        <label class="field">
+          <span>Пароль</span>
+          <input id="login-password" type="password" autocomplete="current-password" />
+        </label>
+        <p class="login-error" id="login-error" role="alert" hidden>Неверный логин или пароль</p>
+        <button class="login-btn" type="submit">Войти</button>
+      </form>
+    </section>
+
+    <div class="wrap is-hidden" id="app-wrap">
+
+      <!-- ================= SESSION BAR ================= -->
+      <div class="session-bar">
+        <div class="session-user">
+          <span class="session-avatar" id="session-avatar" aria-hidden="true">T</span>
+          <span><span id="session-name">Toshi</span><small id="session-role">Администратор</small></span>
+        </div>
+        <div class="session-actions">
+          <button class="session-btn" id="btn-admin-nav" type="button">Админка</button>
+          <button class="session-btn" id="btn-logout" type="button">Выйти</button>
+        </div>
+      </div>
 
       <!-- ================= HOME ================= -->
       <section class="view active" id="view-home">
@@ -281,7 +408,7 @@
 
         <h2 class="section-title">Проекты</h2>
         <div class="projects">
-          <button class="project-card sleep" type="button" data-open="view-sleep">
+          <button class="project-card sleep" id="card-sleep" type="button" data-open="view-sleep">
             <div class="p-emoji" aria-hidden="true">🌙</div>
             <h3>Сон по науке</h3>
             <p class="handles"><span>Instagram @toshi.mental</span> · <span>Telegram @sleepandwell</span></p>
@@ -314,6 +441,7 @@
           </button>
         </div>
 
+        <div id="home-team">
         <h2 class="section-title">Команда и доступы</h2>
         <div class="team-card">
           <p class="note">Администраторов и менеджеров приглашает владелец. Каждый участник видит статистику только тех проектов, к которым ему открыт доступ.</p>
@@ -341,6 +469,12 @@
             </div>
             <span class="role-tag grey">Все проекты</span>
           </div>
+        </div>
+        </div>
+
+        <div id="home-admin-entry">
+          <h2 class="section-title">Администрирование</h2>
+          <button class="admin-open-btn" type="button" data-open="view-admin">Админка — пользователи и доступы<span class="go" aria-hidden="true">→</span></button>
         </div>
 
         <p class="home-footer">Данные обновляются при ежедневной проверке статистики.</p>
@@ -772,15 +906,182 @@
         <footer class="dash-footer"><span class="dot" aria-hidden="true"></span>Данные обновляются при ежедневной проверке статистики</footer>
       </section>
 
+      <!-- ================= ADMIN ================= -->
+      <section class="view" id="view-admin">
+        <button class="back-btn" type="button" data-open="view-home">← Все проекты</button>
+        <div class="dash-head">
+          <h2>Админка</h2>
+          <p class="sub">Пользователи и доступы к проектам пространства</p>
+        </div>
+
+        <div class="panel" style="margin-top:20px">
+          <h3>Пользователи</h3>
+          <p class="p-sub">Кто может войти и что видит после входа.</p>
+          <table class="users-table">
+            <thead>
+              <tr><th scope="col">Логин</th><th scope="col">Роль</th><th scope="col">Доступ к проектам</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>toshi</td><td>Администратор</td><td>Все проекты</td></tr>
+              <tr><td>gym</td><td>Менеджер</td><td>Только GEE GYM</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h3>Добавить пользователя</h3>
+          <p class="p-sub">Заявка на нового пользователя пространства.</p>
+          <p class="form-note">Сайт статичный, поэтому новый пользователь добавляется обновлением файла сайта: заполните форму и нажмите «Сформировать» — появится готовая строка-заявка; отправьте её владельцу (или вставьте в задачу для обновления сайта), после обновления файла пользователь сможет войти с любого устройства.</p>
+          <form id="add-user-form" novalidate>
+            <label class="field">
+              <span>Имя</span>
+              <input id="au-name" type="text" autocomplete="off" placeholder="Например, Анна" />
+            </label>
+            <label class="field">
+              <span>Логин</span>
+              <input id="au-login" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Например, anna" />
+            </label>
+            <label class="field">
+              <span>Пароль</span>
+              <input id="au-password" type="text" autocomplete="off" spellcheck="false" placeholder="Временный пароль для первого входа" />
+            </label>
+            <label class="field">
+              <span>Роль</span>
+              <select id="au-role">
+                <option value="manager">Менеджер GEE GYM</option>
+                <option value="admin">Администратор</option>
+              </select>
+            </label>
+            <p class="au-error" id="au-error" hidden>Заполните логин и пароль — без них заявку не сформировать.</p>
+            <button class="form-btn" type="submit">Сформировать</button>
+          </form>
+          <div id="au-output-wrap" hidden>
+            <label class="field" style="margin-top:20px">
+              <span>Готовая заявка</span>
+              <textarea class="request-out" id="au-output" readonly></textarea>
+            </label>
+            <button class="copy-btn" id="btn-copy-request" type="button">Скопировать заявку</button>
+          </div>
+        </div>
+
+        <footer class="dash-footer"><span class="dot" aria-hidden="true"></span>Доступ к админке — только у администратора</footer>
+      </section>
+
     </div>
 
     <script>
       (function () {
+        /* Пароли хранятся только как SHA-256-хеши, открытого текста в коде нет. */
+        var USERS = {
+          toshi: {
+            hash: "99c03654d3237c73bbba4469b58b8f37434ff07d46d587a88f91e96824eea9ef",
+            role: "admin",
+            name: "Toshi",
+            roleLabel: "Администратор"
+          },
+          gym: {
+            hash: "12a1259ca6fbc174c9bdb4769b47933198c838e216250592842b04424389d896",
+            role: "manager",
+            name: "Менеджер GEE GYM",
+            roleLabel: "Менеджер GEE GYM"
+          }
+        };
+        var SESSION_KEY = "tm_session_login";
+        var currentUser = null;
+
+        var loginSection = document.getElementById("view-login");
+        var appWrap = document.getElementById("app-wrap");
+        var loginForm = document.getElementById("login-form");
+        var loginError = document.getElementById("login-error");
         var views = document.querySelectorAll(".view");
+
+        function sha256Hex(text) {
+          var data = new TextEncoder().encode(text);
+          return crypto.subtle.digest("SHA-256", data).then(function (buf) {
+            var bytes = new Uint8Array(buf);
+            var hex = "";
+            for (var i = 0; i < bytes.length; i++) {
+              hex += ("0" + bytes[i].toString(16)).slice(-2);
+            }
+            return hex;
+          });
+        }
+
         function showView(id) {
+          if (currentUser) {
+            if (currentUser.role === "manager" && (id === "view-sleep" || id === "view-admin")) {
+              id = "view-gym";
+            }
+            if (id === "view-admin" && currentUser.role !== "admin") {
+              id = currentUser.role === "manager" ? "view-gym" : "view-home";
+            }
+          }
           views.forEach(function (v) { v.classList.toggle("active", v.id === id); });
           window.scrollTo(0, 0);
         }
+
+        function applyRole() {
+          var isAdmin = currentUser.role === "admin";
+          var isManager = currentUser.role === "manager";
+          document.getElementById("session-name").textContent = currentUser.name;
+          document.getElementById("session-role").textContent = currentUser.roleLabel;
+          document.getElementById("session-avatar").textContent = currentUser.name.charAt(0).toUpperCase();
+          document.getElementById("card-sleep").classList.toggle("is-hidden", isManager);
+          document.getElementById("home-team").classList.toggle("is-hidden", isManager);
+          document.getElementById("home-admin-entry").classList.toggle("is-hidden", !isAdmin);
+          document.getElementById("btn-admin-nav").classList.toggle("is-hidden", !isAdmin);
+        }
+
+        function enterApp(login) {
+          var u = USERS[login];
+          if (!u) return;
+          currentUser = { login: login, role: u.role, name: u.name, roleLabel: u.roleLabel };
+          try { sessionStorage.setItem(SESSION_KEY, login); } catch (e) {}
+          applyRole();
+          loginSection.classList.add("is-hidden");
+          appWrap.classList.remove("is-hidden");
+          showView(currentUser.role === "manager" ? "view-gym" : "view-home");
+        }
+
+        function logout() {
+          currentUser = null;
+          try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+          appWrap.classList.add("is-hidden");
+          loginSection.classList.remove("is-hidden");
+          document.getElementById("login-password").value = "";
+          loginError.hidden = true;
+          window.scrollTo(0, 0);
+        }
+
+        loginForm.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var login = document.getElementById("login-username").value.trim().toLowerCase();
+          var password = document.getElementById("login-password").value;
+          var user = USERS[login];
+          if (!user || !window.crypto || !crypto.subtle) {
+            loginError.hidden = false;
+            return;
+          }
+          sha256Hex(password).then(function (hex) {
+            if (hex === user.hash) {
+              loginError.hidden = true;
+              enterApp(login);
+            } else {
+              loginError.hidden = false;
+            }
+          }).catch(function () { loginError.hidden = false; });
+        });
+
+        document.getElementById("btn-logout").addEventListener("click", logout);
+        document.getElementById("btn-admin-nav").addEventListener("click", function () { showView("view-admin"); });
+
+        /* Восстановление сессии при перезагрузке страницы */
+        var savedLogin = null;
+        try { savedLogin = sessionStorage.getItem(SESSION_KEY); } catch (e) {}
+        if (savedLogin && USERS[savedLogin]) {
+          enterApp(savedLogin);
+        }
+
         document.querySelectorAll("[data-open]").forEach(function (el) {
           el.addEventListener("click", function () { showView(el.getAttribute("data-open")); });
         });
@@ -797,6 +1098,55 @@
               });
             });
           });
+        });
+
+        /* ---------- Админка: заявка на нового пользователя ---------- */
+        var addForm = document.getElementById("add-user-form");
+        addForm.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var name = document.getElementById("au-name").value.trim();
+          var login = document.getElementById("au-login").value.trim();
+          var password = document.getElementById("au-password").value;
+          var role = document.getElementById("au-role").value;
+          var auError = document.getElementById("au-error");
+          if (!login || !password) {
+            auError.hidden = false;
+            document.getElementById("au-output-wrap").hidden = true;
+            return;
+          }
+          auError.hidden = true;
+          var roleText = role === "admin" ? "Администратор" : "Менеджер GEE GYM";
+          var projectsText = role === "admin" ? "Все проекты («Сон по науке», GEE GYM)" : "Только GEE GYM";
+          var lines = [
+            "Заявка на добавление пользователя — Toshi Marketing",
+            "Имя: " + (name || "—"),
+            "Логин: " + login,
+            "Пароль: " + password,
+            "Роль: " + roleText,
+            "Доступ к проектам: " + projectsText
+          ];
+          document.getElementById("au-output").value = lines.join("\n");
+          document.getElementById("au-output-wrap").hidden = false;
+        });
+
+        document.getElementById("btn-copy-request").addEventListener("click", function () {
+          var out = document.getElementById("au-output");
+          var btn = document.getElementById("btn-copy-request");
+          function done() {
+            btn.textContent = "Скопировано";
+            setTimeout(function () { btn.textContent = "Скопировать заявку"; }, 2000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(out.value).then(done).catch(function () {
+              out.select();
+              try { document.execCommand("copy"); } catch (e) {}
+              done();
+            });
+          } else {
+            out.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            done();
+          }
         });
       })();
     </script>

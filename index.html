@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Toshi Marketing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #070b16;
+        --bg-2: #0b1120;
+        --panel: #111a2e;
+        --panel-2: #16223c;
+        --line: rgba(120, 150, 210, 0.16);
+        --line-strong: rgba(120, 150, 210, 0.28);
+        --text: #eef2fb;
+        --muted: #9fb0cc;
+        --faint: #6c7d9e;
+        --teal: rgb(64, 201, 168);
+        --teal-dim: rgba(64, 201, 168, 0.14);
+        --yellow: rgb(255, 196, 64);
+        --yellow-dim: rgba(255, 196, 64, 0.13);
+        --red: #ff7a7a;
+        --red-dim: rgba(255, 122, 122, 0.12);
+        --radius: 18px;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(900px 480px at 85% -120px, rgba(64, 201, 168, 0.10), transparent 60%),
+          radial-gradient(700px 420px at -10% 30%, rgba(255, 196, 64, 0.05), transparent 55%),
+          var(--bg);
+        color: var(--text);
+        font-family: "Montserrat", "Segoe UI", system-ui, sans-serif;
+        line-height: 1.5;
+        min-height: 100vh;
+      }
+      button { font-family: inherit; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 56px; }
+
+      /* ---------- Brand header ---------- */
+      .brand {
+        padding: 30px 0 8px;
+        display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+      }
+      .brand-name {
+        font-size: clamp(26px, 6vw, 40px);
+        font-weight: 900; letter-spacing: 0.06em; margin: 0;
+        text-transform: uppercase;
+      }
+      .brand-name .accent { color: var(--teal); }
+      .brand-sub { color: var(--muted); font-size: 14px; font-weight: 500; margin: 4px 0 0; }
+
+      /* ---------- Views ---------- */
+      .view { display: none; }
+      .view.active { display: block; animation: fadein 0.25s ease; }
+      @keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .view.active { animation: none; } }
+
+      .section-title {
+        font-size: 13px; font-weight: 800; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--faint); margin: 30px 0 14px;
+      }
+
+      /* ---------- Project cards ---------- */
+      .projects { display: grid; gap: 16px; grid-template-columns: 1fr; }
+      @media (min-width: 720px) { .projects { grid-template-columns: 1fr 1fr; } }
+      .project-card {
+        display: block; width: 100%; text-align: left; cursor: pointer;
+        background: linear-gradient(160deg, var(--panel-2), var(--panel));
+        border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px; color: var(--text); min-height: 44px;
+        transition: border-color 0.15s ease, transform 0.15s ease;
+      }
+      .project-card:hover, .project-card:focus-visible { border-color: var(--teal); outline: none; }
+      .project-card:active { transform: scale(0.99); }
+      .project-card .p-emoji {
+        width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+        font-size: 26px; margin-bottom: 14px;
+      }
+      .project-card.sleep .p-emoji { background: var(--teal-dim); }
+      .project-card.gym .p-emoji { background: var(--yellow-dim); }
+      .project-card h3 { margin: 0 0 4px; font-size: 21px; font-weight: 800; }
+      .project-card .handles { color: var(--muted); font-size: 13.5px; font-weight: 600; margin: 0 0 14px; }
+      .project-card .handles span { white-space: nowrap; }
+      .status-line { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+      .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+      .dot.live { background: var(--teal); box-shadow: 0 0 0 4px var(--teal-dim); }
+      .dot.pending { background: var(--yellow); box-shadow: 0 0 0 4px var(--yellow-dim); }
+      .status-line .go { margin-left: auto; color: var(--teal); font-weight: 800; font-size: 18px; }
+      .project-card .mini-stats { display: flex; gap: 18px; margin: 14px 0 16px; flex-wrap: wrap; }
+      .mini-stats .ms b { display: block; font-size: 20px; font-weight: 800; }
+      .mini-stats .ms small { color: var(--faint); font-size: 11.5px; font-weight: 600; }
+
+      /* ---------- Team / access ---------- */
+      .team-card {
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 22px;
+      }
+      .team-card p.note { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+      .role-row {
+        display: flex; gap: 14px; align-items: flex-start;
+        padding: 14px 0; border-top: 1px solid var(--line);
+      }
+      .role-row:first-of-type { border-top: none; padding-top: 2px; }
+      .avatar {
+        width: 44px; height: 44px; border-radius: 50%; flex: none;
+        display: grid; place-items: center; font-weight: 800; font-size: 15px;
+        background: var(--teal-dim); color: var(--teal);
+      }
+      .avatar.yellow { background: var(--yellow-dim); color: var(--yellow); }
+      .avatar.grey { background: rgba(159, 176, 204, 0.12); color: var(--muted); }
+      .role-row h4 { margin: 0; font-size: 15.5px; font-weight: 700; }
+      .role-row p { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
+      .role-tag {
+        margin-left: auto; flex: none; font-size: 11px; font-weight: 800;
+        letter-spacing: 0.08em; text-transform: uppercase;
+        padding: 5px 10px; border-radius: 999px;
+        background: var(--teal-dim); color: var(--teal);
+      }
+      .role-tag.yellow { background: var(--yellow-dim); color: var(--yellow); }
+      .role-tag.grey { background: rgba(159, 176, 204, 0.12); color: var(--muted); }
+
+      /* ---------- Dashboard chrome ---------- */
+      .back-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--panel); color: var(--text);
+        border: 1px solid var(--line); border-radius: 12px;
+        padding: 10px 16px; font-size: 14px; font-weight: 700; cursor: pointer;
+        min-height: 44px; margin-top: 22px;
+      }
+      .back-btn:hover { border-color: var(--teal); }
+      .dash-head { margin: 18px 0 4px; }
+      .dash-head h2 { margin: 0; font-size: clamp(24px, 5vw, 32px); font-weight: 900; }
+      .dash-head .sub { color: var(--muted); font-size: 14px; font-weight: 600; margin-top: 4px; }
+      .dash-head .sub b { color: var(--text); }
+
+      .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 22px; }
+      .tab-btn {
+        border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+        border-radius: 999px; padding: 10px 16px; font-size: 13.5px; font-weight: 700;
+        cursor: pointer; min-height: 40px;
+      }
+      .tab-btn[aria-selected="true"] { background: var(--teal); border-color: var(--teal); color: #06231b; }
+      .tab-panel { display: none; }
+      .tab-panel.active { display: block; animation: fadein 0.2s ease; }
+      @media (prefers-reduced-motion: reduce) { .tab-panel.active { animation: none; } }
+
+      /* ---------- KPI cards ---------- */
+      .kpis { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+      @media (min-width: 820px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+      .kpi {
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: 16px; padding: 18px;
+      }
+      .kpi .k-label { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); margin: 0 0 8px; }
+      .kpi .k-value { font-size: 32px; font-weight: 900; line-height: 1; margin: 0; }
+      .kpi .k-delta { margin: 8px 0 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+      .kpi .k-delta .up { color: var(--teal); }
+      .kpi .k-delta .warn { color: var(--yellow); }
+
+      .panel {
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 20px; margin-top: 16px;
+      }
+      .panel h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+      .panel .p-sub { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+      .panel p.body { color: var(--muted); font-size: 14.5px; margin: 0 0 10px; }
+      .panel p.body b { color: var(--text); }
+
+      /* ---------- Stories list ---------- */
+      .story {
+        border: 1px solid var(--line); border-radius: 14px; padding: 16px;
+        margin-top: 12px; background: var(--bg-2);
+      }
+      .story.best { border-color: var(--yellow); background: linear-gradient(160deg, rgba(255,196,64,0.07), var(--bg-2)); }
+      .story h4 { margin: 0; font-size: 15.5px; font-weight: 700; }
+      .story h4 .num { color: var(--teal); font-weight: 900; }
+      .best-badge {
+        display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+        text-transform: uppercase; color: #2a1e00; background: var(--yellow);
+        border-radius: 999px; padding: 3px 9px; margin-left: 8px; vertical-align: 2px;
+      }
+      .story .metrics { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; }
+      .story .metrics div { font-size: 13px; color: var(--muted); font-weight: 600; }
+      .story .metrics b { color: var(--text); font-size: 15px; font-weight: 800; margin-right: 4px; }
+      .story .fresh { color: var(--yellow); font-size: 12.5px; font-weight: 700; margin-top: 8px; }
+
+      /* ---------- Funnel bars ---------- */
+      .funnel-row { margin-top: 14px; }
+      .funnel-row .f-head { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 700; }
+      .funnel-row .f-head .pct { color: var(--teal); font-weight: 900; }
+      .funnel-row .f-title { color: var(--muted); font-weight: 600; font-size: 13px; }
+      .bar-track { height: 16px; border-radius: 8px; background: rgba(120,150,210,0.12); margin-top: 7px; overflow: hidden; }
+      .bar-fill { height: 100%; border-radius: 8px; background: linear-gradient(90deg, #2ea98a, var(--teal)); }
+      .bar-fill.y { background: linear-gradient(90deg, #d9a51f, var(--yellow)); }
+
+      /* ---------- Audience split ---------- */
+      .split-bar { display: flex; height: 34px; border-radius: 10px; overflow: hidden; margin-top: 6px; }
+      .split-bar .seg-a { background: var(--teal); color: #06231b; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
+      .split-bar .seg-b { background: var(--yellow); color: #2a1e00; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
+      .legend { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
+      .legend .sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+      /* ---------- Signal rows ---------- */
+      .signal {
+        display: flex; gap: 14px; align-items: flex-start;
+        padding: 16px 0; border-top: 1px solid var(--line);
+      }
+      .signal:first-of-type { border-top: none; }
+      .signal .s-main { flex: 1; min-width: 0; }
+      .signal h4 { margin: 0; font-size: 15.5px; font-weight: 700; }
+      .signal h4 .s-val { color: var(--teal); font-weight: 900; }
+      .signal p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+      .chip {
+        flex: none; font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+        text-transform: uppercase; padding: 5px 10px; border-radius: 999px; margin-top: 2px;
+      }
+      .chip.weak { background: var(--red-dim); color: var(--red); }
+      .chip.works { background: var(--teal-dim); color: var(--teal); }
+      .chip.na { background: rgba(159,176,204,0.12); color: var(--muted); }
+      .chip.soon { background: var(--yellow-dim); color: var(--yellow); }
+
+      /* ---------- Conclusions ---------- */
+      .concl { counter-reset: concl; margin: 0; padding: 0; list-style: none; }
+      .concl li {
+        position: relative; padding: 14px 0 14px 52px;
+        border-top: 1px solid var(--line); font-size: 15px; color: var(--muted);
+      }
+      .concl li:first-child { border-top: none; }
+      .concl li b { color: var(--text); }
+      .concl li::before {
+        counter-increment: concl; content: counter(concl);
+        position: absolute; left: 0; top: 12px;
+        width: 36px; height: 36px; border-radius: 50%;
+        background: var(--teal-dim); color: var(--teal);
+        display: grid; place-items: center; font-weight: 900; font-size: 15px;
+      }
+      .concl li.next { background: var(--yellow-dim); border-radius: 14px; padding-right: 14px; margin-top: 8px; border-top: none; }
+      .concl li.next::before { background: var(--yellow); color: #2a1e00; left: 10px; }
+      .concl li.next { padding-left: 60px; }
+
+      /* ---------- Empty state ---------- */
+      .empty {
+        border: 1.5px dashed var(--line-strong); border-radius: var(--radius);
+        padding: 30px 22px; text-align: center; margin-top: 16px;
+      }
+      .empty .e-icon { font-size: 30px; margin-bottom: 8px; }
+      .empty h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+      .empty p { margin: 0 auto; color: var(--muted); font-size: 14px; max-width: 460px; }
+
+      .chart-note { color: var(--faint); font-size: 12.5px; font-weight: 600; margin-top: 8px; }
+
+      footer.dash-footer {
+        margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line);
+        color: var(--faint); font-size: 13px; font-weight: 600;
+        display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+      }
+      footer.dash-footer .dot { background: var(--teal); box-shadow: none; }
+
+      .home-footer { margin-top: 40px; color: var(--faint); font-size: 13px; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ================= HOME ================= -->
+      <section class="view active" id="view-home">
+        <div class="brand">
+          <div>
+            <h1 class="brand-name">Toshi <span class="accent">Marketing</span></h1>
+            <p class="brand-sub">Статистика проектов в одном месте — для владельца и команды</p>
+          </div>
+        </div>
+
+        <h2 class="section-title">Проекты</h2>
+        <div class="projects">
+          <button class="project-card sleep" type="button" data-open="view-sleep">
+            <div class="p-emoji" aria-hidden="true">🌙</div>
+            <h3>Сон по науке</h3>
+            <p class="handles"><span>Instagram @toshi.mental</span> · <span>Telegram @sleepandwell</span></p>
+            <div class="mini-stats">
+              <div class="ms"><b>21</b><small>подписчиков IG</small></div>
+              <div class="ms"><b>+50%</b><small>рост за 7 дней</small></div>
+              <div class="ms"><b>33</b><small>визита в профиль</small></div>
+            </div>
+            <div class="status-line">
+              <span class="dot live" aria-hidden="true"></span>
+              <span>Данные на 5 декабря 2026</span>
+              <span class="go" aria-hidden="true">→</span>
+            </div>
+          </button>
+
+          <button class="project-card gym" type="button" data-open="view-gym">
+            <div class="p-emoji" aria-hidden="true">🏋️</div>
+            <h3>GEE GYM</h3>
+            <p class="handles"><span>Instagram @gee.gym</span> · <span>Hallandale Beach, FL</span></p>
+            <div class="mini-stats">
+              <div class="ms"><b>5 441</b><small>подписчиков IG</small></div>
+              <div class="ms"><b>4.9</b><small>рейтинг Google</small></div>
+              <div class="ms"><b>~364</b><small>отзыва Google</small></div>
+            </div>
+            <div class="status-line">
+              <span class="dot pending" aria-hidden="true"></span>
+              <span>Сбор статистики начинается</span>
+              <span class="go" aria-hidden="true">→</span>
+            </div>
+          </button>
+        </div>
+
+        <h2 class="section-title">Команда и доступы</h2>
+        <div class="team-card">
+          <p class="note">Администраторов и менеджеров приглашает владелец. Каждый участник видит статистику только тех проектов, к которым ему открыт доступ.</p>
+          <div class="role-row">
+            <div class="avatar" aria-hidden="true">T</div>
+            <div>
+              <h4>Toshi</h4>
+              <p>Владелец пространства: все проекты, приглашение команды, полные права.</p>
+            </div>
+            <span class="role-tag">Владелец</span>
+          </div>
+          <div class="role-row">
+            <div class="avatar yellow" aria-hidden="true">G</div>
+            <div>
+              <h4>Менеджер GEE GYM</h4>
+              <p>Доступ к проекту GEE GYM: статистика Instagram зала и Gym Stories.</p>
+            </div>
+            <span class="role-tag yellow">Проект GEE GYM</span>
+          </div>
+          <div class="role-row">
+            <div class="avatar grey" aria-hidden="true">A</div>
+            <div>
+              <h4>Администратор</h4>
+              <p>Доступ ко всем проектам пространства: «Сон по науке» и GEE GYM.</p>
+            </div>
+            <span class="role-tag grey">Все проекты</span>
+          </div>
+        </div>
+
+        <p class="home-footer">Данные обновляются при ежедневной проверке статистики.</p>
+      </section>
+
+      <!-- ================= PROJECT 1: СОН ПО НАУКЕ ================= -->
+      <section class="view" id="view-sleep">
+        <button class="back-btn" type="button" data-open="view-home">← Все проекты</button>
+        <div class="dash-head">
+          <h2>🌙 Сон по науке</h2>
+          <p class="sub">Instagram <b>@toshi.mental</b> · Telegram <b>@sleepandwell</b> · данные на <b>5 декабря 2026</b>, период — 7 дней</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Разделы проекта «Сон по науке»">
+          <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="sleep-overview">Обзор</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="sleep-content">Контент</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="sleep-funnel">Воронка сторис</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="sleep-audience">Аудитория</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="sleep-algo">Алгоритм</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="sleep-emotions">Эмоции</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="sleep-concl">Выводы</button>
+        </div>
+
+        <!-- Обзор -->
+        <div class="tab-panel active" id="sleep-overview">
+          <div class="kpis">
+            <div class="kpi">
+              <p class="k-label">Подписчики</p>
+              <p class="k-value">21</p>
+              <p class="k-delta"><span class="up">+7 (+50%)</span> за 7 дней · было 14</p>
+            </div>
+            <div class="kpi">
+              <p class="k-label">Визиты в профиль</p>
+              <p class="k-value">33</p>
+              <p class="k-delta">за 7 дней · было <span class="up">1</span></p>
+            </div>
+            <div class="kpi">
+              <p class="k-label">Просмотры контента</p>
+              <p class="k-value">120</p>
+              <p class="k-delta">за 7 дней · все — сторис</p>
+            </div>
+            <div class="kpi">
+              <p class="k-label">Взаимодействия</p>
+              <p class="k-value">1</p>
+              <p class="k-delta"><span class="warn">почти ноль</span> — см. вкладку «Алгоритм»</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Рост подписчиков</h3>
+            <p class="p-sub">Начало и конец периода — промежуточные точки Instagram не отдаёт.</p>
+            <svg viewBox="0 0 640 240" width="100%" role="img" aria-label="График подписчиков: 14 в начале периода, 21 в конце, рост плюс 50 процентов" style="display:block">
+              <line x1="56" y1="30" x2="56" y2="196" stroke="rgba(120,150,210,0.25)" stroke-width="1" />
+              <line x1="56" y1="196" x2="612" y2="196" stroke="rgba(120,150,210,0.25)" stroke-width="1" />
+              <line x1="56" y1="113" x2="612" y2="113" stroke="rgba(120,150,210,0.35)" stroke-width="1" stroke-dasharray="3 5" />
+              <text x="48" y="34" text-anchor="end" fill="#9fb0cc" font-size="12" font-weight="600">21</text>
+              <text x="48" y="200" text-anchor="end" fill="#9fb0cc" font-size="12" font-weight="600">14</text>
+              <line x1="90" y1="196" x2="580" y2="30" stroke="rgb(64,201,168)" stroke-width="3" stroke-linecap="round" />
+              <circle cx="90" cy="196" r="6" fill="#0b1120" stroke="rgb(64,201,168)" stroke-width="3" />
+              <circle cx="580" cy="30" r="6" fill="rgb(64,201,168)" />
+              <text x="90" y="222" text-anchor="middle" fill="#9fb0cc" font-size="12" font-weight="600">Начало периода · 14</text>
+              <text x="580" y="222" text-anchor="middle" fill="#9fb0cc" font-size="12" font-weight="600">5 декабря · 21</text>
+              <text x="335" y="92" text-anchor="middle" fill="rgb(64,201,168)" font-size="17" font-weight="800">+50% за 7 дней</text>
+            </svg>
+            <p class="chart-note">Страница растёт быстро в процентах — база пока маленькая, поэтому важнее динамика визитов и вовлечённости, чем абсолютные числа.</p>
+          </div>
+        </div>
+
+        <!-- Контент -->
+        <div class="tab-panel" id="sleep-content">
+          <div class="panel" style="margin-top:0">
+            <h3>Сторис: серия «Мифы о сне»</h3>
+            <p class="p-sub">Все просмотры страницы за период — сторис. Посты и рилсы в этот период не выходили.</p>
+
+            <div class="story best">
+              <h4><span class="num">Миф 7</span> · «Сны снятся только в быстрой фазе сна»<span class="best-badge">Лучшая</span></h4>
+              <div class="metrics">
+                <div><b>13</b>просмотров</div>
+                <div><b>9</b>зрителей</div>
+                <div><b>1</b>лайк</div>
+                <div><b>1</b>визит в профиль</div>
+                <div><b>0</b>репостов</div>
+                <div><b>0</b>ответов</div>
+              </div>
+            </div>
+
+            <div class="story">
+              <h4><span class="num">Миф 8</span> · «Не спится — лежи в кровати и жди сна»</h4>
+              <div class="metrics">
+                <div><b>10</b>просмотров</div>
+                <div><b>8</b>зрителей</div>
+                <div><b>0</b>лайков</div>
+                <div><b>0</b>визитов в профиль</div>
+                <div><b>0</b>репостов</div>
+                <div><b>0</b>ответов</div>
+              </div>
+            </div>
+
+            <div class="story">
+              <h4><span class="num">Миф 9</span> · «Спорт вечером мешает сну»</h4>
+              <div class="metrics">
+                <div><b>8</b>просмотров</div>
+                <div><b>7</b>зрителей</div>
+                <div><b>0</b>лайков</div>
+                <div><b>0</b>визитов в профиль</div>
+                <div><b>0</b>репостов</div>
+                <div><b>0</b>ответов</div>
+              </div>
+            </div>
+
+            <div class="story">
+              <h4><span class="num">Миф 11</span> · «Во сне мозг отключается»</h4>
+              <div class="metrics">
+                <div><b>2</b>просмотра</div>
+                <div><b>2</b>зрителя</div>
+              </div>
+              <p class="fresh">Опубликована недавно — цифры за первые часы, ещё вырастут.</p>
+            </div>
+
+            <div class="story">
+              <h4><span class="num">Миф 12</span> · «К недосыпу можно привыкнуть»</h4>
+              <div class="metrics">
+                <div><b>1</b>просмотр</div>
+                <div><b>1</b>зритель</div>
+              </div>
+              <p class="fresh">Опубликована недавно — цифры за первые часы, ещё вырастут.</p>
+            </div>
+
+            <div class="story">
+              <h4><span class="num">Миф 13</span> · «Всем нужно ровно 8 часов»</h4>
+              <div class="metrics">
+                <div><b>1</b>просмотр</div>
+                <div><b>1</b>зритель</div>
+              </div>
+              <p class="fresh">Опубликована недавно — цифры за первые часы, ещё вырастут.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Воронка -->
+        <div class="tab-panel" id="sleep-funnel">
+          <div class="panel" style="margin-top:0">
+            <h3>Удержание внутри серии сторис</h3>
+            <p class="p-sub">Серия «Мифы» 7 → 8 → 9: сколько зрителей доходит до каждой следующей сторис.</p>
+
+            <div class="funnel-row">
+              <div class="f-head"><span>Миф 7 · «Сны снятся только в быстрой фазе сна»</span><span class="pct">13 · 100%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+            </div>
+            <div class="funnel-row">
+              <div class="f-head"><span>Миф 8 · «Не спится — лежи в кровати и жди сна»</span><span class="pct">10 · 77%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:77%"></div></div>
+            </div>
+            <div class="funnel-row">
+              <div class="f-head"><span>Миф 9 · «Спорт вечером мешает сну»</span><span class="pct">8 · 62%</span></div>
+              <div class="bar-track"><div class="bar-fill y" style="width:62%"></div></div>
+            </div>
+
+            <p class="body" style="margin-top:18px"><b>Вывод:</b> первая сторис серии — самая сильная. До третьей доходят 62% начавших — удержание хорошее, поэтому главный крючок и самая интересная тема должны стоять именно в первой сторис серии.</p>
+          </div>
+        </div>
+
+        <!-- Аудитория -->
+        <div class="tab-panel" id="sleep-audience">
+          <div class="panel" style="margin-top:0">
+            <h3>Кто смотрит: подписчики и остальные</h3>
+            <p class="p-sub">Все просмотры за 7 дней — 120.</p>
+            <div class="split-bar" role="img" aria-label="Из 120 просмотров: 87 от подписчиков, 33 от не подписчиков">
+              <div class="seg-a" style="width:72.5%">87</div>
+              <div class="seg-b" style="width:27.5%">33</div>
+            </div>
+            <div class="legend">
+              <span><span class="sw" style="background:var(--teal)"></span>Подписчики — 87 просмотров</span>
+              <span><span class="sw" style="background:var(--yellow)"></span>Не подписчики — 33 просмотра</span>
+            </div>
+            <p class="body" style="margin-top:16px">Почти <b>треть просмотров — люди, которые ещё не подписаны</b>. Контент выходит за пределы текущей аудитории: задача профиля — конвертировать этих зрителей в подписчиков.</p>
+          </div>
+
+          <div class="panel">
+            <h3>Миф 7 — самая «внешняя» сторис</h3>
+            <p class="p-sub">Разбивка просмотров лучшей сторис серии.</p>
+            <div class="split-bar" role="img" aria-label="Миф 7: подписчики 61,5 процента, не подписчики 38,5 процента">
+              <div class="seg-a" style="width:61.5%">61,5%</div>
+              <div class="seg-b" style="width:38.5%">38,5%</div>
+            </div>
+            <div class="legend">
+              <span><span class="sw" style="background:var(--teal)"></span>Подписчики</span>
+              <span><span class="sw" style="background:var(--yellow)"></span>Не подписчики</span>
+            </div>
+            <p class="body" style="margin-top:16px">Именно тема Мифа 7 сильнее всего зацепила людей со стороны — такие темы стоит повторять и развивать.</p>
+          </div>
+
+          <div class="panel">
+            <h3>Telegram @sleepandwell</h3>
+            <p class="body">Просмотры постов канала — <b>недоступно</b>: Bot API не отдаёт статистику просмотров постов. Канал публикует три поста в день (утро / день / вечер) по той же научной базе, что и Instagram.</p>
+          </div>
+        </div>
+
+        <!-- Алгоритм -->
+        <div class="tab-panel" id="sleep-algo">
+          <div class="panel" style="margin-top:0">
+            <h3>Сигналы алгоритма Instagram</h3>
+            <p class="p-sub">Digital-фактор: что платформа учитывает, решая, показывать ли контент дальше текущей аудитории.</p>
+
+            <div class="signal">
+              <div class="s-main">
+                <h4>Визиты в профиль — <span class="s-val">33</span></h4>
+                <p>~27% от всех просмотров заканчиваются переходом в профиль. Это сильный сигнал интереса: алгоритм видит, что контент заставляет изучать автора, и визиты выросли с 1 до 33 за неделю.</p>
+              </div>
+              <span class="chip works">Работает</span>
+            </div>
+
+            <div class="signal">
+              <div class="s-main">
+                <h4>Досмотр серии — <span class="s-val">62%</span></h4>
+                <p>До третьей сторис серии доходят 62% зрителей. Удержание внутри серии говорит алгоритму, что контент держат до конца, — такие серии получают больше показов.</p>
+              </div>
+              <span class="chip works">Работает</span>
+            </div>
+
+            <div class="signal">
+              <div class="s-main">
+                <h4>Репосты — <span class="s-val">0</span></h4>
+                <p>Самый весомый сигнал для охвата: когда сторис пересылают, Instagram показывает её новой аудитории. Ноль репостов — контент смотрят, но не делятся им.</p>
+              </div>
+              <span class="chip weak">Слабо</span>
+            </div>
+
+            <div class="signal">
+              <div class="s-main">
+                <h4>Ответы на сторис — <span class="s-val">0</span></h4>
+                <p>Ответы и реакции открывают личный диалог и резко повышают «вес» аккаунта для зрителя: его лента начинает показывать страницу чаще. Пока ответов нет — нужны прямые вопросы и опросы.</p>
+              </div>
+              <span class="chip weak">Слабо</span>
+            </div>
+
+            <div class="signal">
+              <div class="s-main">
+                <h4>Сохранения — <span class="s-val">недоступно</span></h4>
+                <p>Для сторис Instagram не отдаёт статистику сохранений. Сигнал будет виден на постах и рилсах, когда они появятся.</p>
+              </div>
+              <span class="chip na">Недоступно</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Эмоции -->
+        <div class="tab-panel" id="sleep-emotions">
+          <div class="panel" style="margin-top:0">
+            <h3>Человеческий фактор: эмоции</h3>
+            <p class="p-sub">Алгоритм продвигает то, что вызывает реакцию у живых людей. Смотрим, какие эмоции уже сработали.</p>
+            <p class="body">Единственный лайк и единственный визит в профиль из сторис дал <b>Миф 7</b> — эмоция <b>удивления</b>: «сны снятся не только в быстрой фазе сна». Факт ломает привычную картину мира — и именно это заставляет нажать и перейти в профиль.</p>
+            <p class="body">Ответов и репостов пока <b>ноль</b>. Вывод: факты сами по себе реакцию не запускают — нужны более сильные эмоциональные крючки и прямые вопросы к аудитории («А у тебя так бывает?»), чтобы человеку захотелось ответить или переслать.</p>
+          </div>
+
+          <div class="empty">
+            <div class="e-icon" aria-hidden="true">💛</div>
+            <h3>Эмоция недели</h3>
+            <p>Блок пока пустой: одна реакция — ещё не тенденция. Заполнится, когда накопится достаточно ответов, лайков и репостов, чтобы назвать эмоцию, которая двигает страницу.</p>
+          </div>
+        </div>
+
+        <!-- Выводы -->
+        <div class="tab-panel" id="sleep-concl">
+          <div class="panel" style="margin-top:0">
+            <h3>Что говорят данные</h3>
+            <p class="p-sub">Период: 7 дней, данные на 5 декабря 2026.</p>
+            <ol class="concl">
+              <li><b>Страница растёт:</b> подписчики +50% за неделю (14 → 21), визиты в профиль выросли с 1 до 33. Контент начали замечать.</li>
+              <li><b>Охват есть, вовлечённости почти нет:</b> 120 просмотров и всего 1 взаимодействие. Нужны вопросы, опросы и прямые призывы делиться — без них алгоритм не разгоняет охват.</li>
+              <li><b>Крючок — в первую сторис серии:</b> она самая сильная (13 просмотров, единственная реакция), до третьей доходят 62%. Главная тема и эмоция — в начало.</li>
+              <li><b>Треть просмотров — не подписчики</b> (33 из 120). Профиль должен конвертировать: понятное описание и закреплённые сторис для тех, кто зашёл впервые.</li>
+              <li class="next"><b>Следующий шаг:</b> рилс с сильным эмоциональным крючком в первые 2 секунды — рилсы дают охват за пределами подписчиков, которого сторис почти не дают.</li>
+            </ol>
+          </div>
+        </div>
+
+        <footer class="dash-footer"><span class="dot" aria-hidden="true"></span>Данные обновляются при ежедневной проверке статистики</footer>
+      </section>
+
+      <!-- ================= PROJECT 2: GEE GYM ================= -->
+      <section class="view" id="view-gym">
+        <button class="back-btn" type="button" data-open="view-home">← Все проекты</button>
+        <div class="dash-head">
+          <h2>🏋️ GEE GYM</h2>
+          <p class="sub">Instagram <b>@gee.gym</b> · Hallandale Beach, FL · клуб открыт 24/7, абонемент Core — $119/мес</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Разделы проекта GEE GYM">
+          <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="gym-overview">Обзор</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="gym-content">Контент</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="gym-funnel">Воронка</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="gym-audience">Аудитория</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="gym-algo">Алгоритм</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="gym-emotions">Эмоции</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="gym-concl">Выводы</button>
+        </div>
+
+        <!-- Обзор -->
+        <div class="tab-panel active" id="gym-overview">
+          <div class="kpis">
+            <div class="kpi">
+              <p class="k-label">Подписчики Instagram</p>
+              <p class="k-value">5 441</p>
+              <p class="k-delta">на 4 декабря 2026</p>
+            </div>
+            <div class="kpi">
+              <p class="k-label">Рейтинг Google</p>
+              <p class="k-value">4.9</p>
+              <p class="k-delta">~364 отзыва · внешняя метрика доверия (Google)</p>
+            </div>
+            <div class="kpi">
+              <p class="k-label">Просмотры сторис</p>
+              <p class="k-value">—</p>
+              <p class="k-delta"><span class="warn">сбор данных начинается</span></p>
+            </div>
+            <div class="kpi">
+              <p class="k-label">Переходы на сайт</p>
+              <p class="k-value">—</p>
+              <p class="k-delta"><span class="warn">сбор данных начинается</span></p>
+            </div>
+          </div>
+
+          <div class="empty">
+            <div class="e-icon" aria-hidden="true">📊</div>
+            <h3>Статистика Instagram — сбор данных начинается</h3>
+            <p>Gym Stories запускаются: каждый день менеджер зала публикует три научные сторис (утро / день / вечер). Первая статистика — просмотры, ответы на опросы и переходы — появится здесь после первых публикаций.</p>
+          </div>
+        </div>
+
+        <!-- Контент -->
+        <div class="tab-panel" id="gym-content">
+          <div class="empty" style="margin-top:0">
+            <div class="e-icon" aria-hidden="true">🎬</div>
+            <h3>Контент: Gym Stories</h3>
+            <p>Формат запущен: сторис только на медицинских фактах и исследованиях, с источником на каждой карточке. Будни — тренировки и системы тела, выходные — активный отдых, восстановление и сон. Таблица просмотров по каждой сторис появится после первых публикаций менеджера.</p>
+          </div>
+        </div>
+
+        <!-- Воронка -->
+        <div class="tab-panel" id="gym-funnel">
+          <div class="panel" style="margin-top:0">
+            <h3>Как устроена воронка Gym Stories</h3>
+            <p class="p-sub">Цель каждой серии сторис — провести зрителя от реакции до сайта зала.</p>
+            <div class="signal">
+              <div class="s-main">
+                <h4>1 · Engagement</h4>
+                <p>Опросы, квизы и вопросы-стикеры в утренней и дневной сторис: зритель нажимает и отвечает.</p>
+              </div>
+              <span class="chip soon">Запуск</span>
+            </div>
+            <div class="signal">
+              <div class="s-main">
+                <h4>2 · Визиты в профиль</h4>
+                <p>Интерес к науке о теле приводит зрителя на главную страницу @gee.gym.</p>
+              </div>
+              <span class="chip soon">Запуск</span>
+            </div>
+            <div class="signal">
+              <div class="s-main">
+                <h4>3 · Переходы на сайт</h4>
+                <p>Вечерняя сторис мягко, без рекламного нажима, ведёт на сайт зала — ссылка выглядит органично.</p>
+              </div>
+              <span class="chip soon">Запуск</span>
+            </div>
+            <p class="body" style="margin-top:14px">Цифры по каждому шагу появятся, как только менеджер опубликует первые серии.</p>
+          </div>
+        </div>
+
+        <!-- Аудитория -->
+        <div class="tab-panel" id="gym-audience">
+          <div class="empty" style="margin-top:0">
+            <div class="e-icon" aria-hidden="true">👥</div>
+            <h3>Аудитория</h3>
+            <p>Сейчас известно одно: у @gee.gym 5 441 подписчик (на 4 декабря 2026). Разбивка просмотров на подписчиков и не подписчиков появится с первой статистикой Gym Stories.</p>
+          </div>
+        </div>
+
+        <!-- Алгоритм -->
+        <div class="tab-panel" id="gym-algo">
+          <div class="panel" style="margin-top:0">
+            <h3>Сигналы, которые будем отслеживать</h3>
+            <p class="p-sub">Digital-фактор: те же сигналы алгоритма, что и в проекте «Сон по науке».</p>
+            <div class="signal">
+              <div class="s-main">
+                <h4>Ответы на опросы и квизы</h4>
+                <p>Главный engagement-сигнал формата: стикеры встроены в каждую серию, менеджер ставит их при публикации.</p>
+              </div>
+              <span class="chip soon">Сбор данных</span>
+            </div>
+            <div class="signal">
+              <div class="s-main">
+                <h4>Досмотры серий</h4>
+                <p>Пары «вопрос → ответ» держат зрителя до последней карточки серии.</p>
+              </div>
+              <span class="chip soon">Сбор данных</span>
+            </div>
+            <div class="signal">
+              <div class="s-main">
+                <h4>Визиты в профиль и переходы на сайт</h4>
+                <p>Финальные шаги воронки: от научной сторис — к странице зала и на сайт.</p>
+              </div>
+              <span class="chip soon">Сбор данных</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Эмоции -->
+        <div class="tab-panel" id="gym-emotions">
+          <div class="empty" style="margin-top:0">
+            <div class="e-icon" aria-hidden="true">💛</div>
+            <h3>Эмоция недели</h3>
+            <p>Блок заполнится по мере данных: какие темы — сердце, мозг, сон, долголетие — вызывают больше всего ответов и реакций у подписчиков зала.</p>
+          </div>
+        </div>
+
+        <!-- Выводы -->
+        <div class="tab-panel" id="gym-concl">
+          <div class="panel" style="margin-top:0">
+            <h3>Старт проекта</h3>
+            <ol class="concl">
+              <li><b>База уже есть:</b> 5 441 подписчик в Instagram и рейтинг 4.9 на Google (~364 отзыва) — залу доверяют, задача контента — превратить доверие в вовлечённость.</li>
+              <li><b>Цель воронки:</b> engagement (опросы, квизы, ответы) → визиты в профиль @gee.gym → переходы на сайт зала. Ссылка на сайт — только органично, без рекламного нажима.</li>
+              <li class="next"><b>Следующий шаг:</b> менеджер публикует Gym Stories каждый день (утро / день / вечер), и первая статистика появится в этом дашборде после первых серий.</li>
+            </ol>
+          </div>
+        </div>
+
+        <footer class="dash-footer"><span class="dot" aria-hidden="true"></span>Данные обновляются при ежедневной проверке статистики</footer>
+      </section>
+
+    </div>
+
+    <script>
+      (function () {
+        var views = document.querySelectorAll(".view");
+        function showView(id) {
+          views.forEach(function (v) { v.classList.toggle("active", v.id === id); });
+          window.scrollTo(0, 0);
+        }
+        document.querySelectorAll("[data-open]").forEach(function (el) {
+          el.addEventListener("click", function () { showView(el.getAttribute("data-open")); });
+        });
+
+        document.querySelectorAll(".tabs").forEach(function (tablist) {
+          var btns = tablist.querySelectorAll(".tab-btn");
+          btns.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              btns.forEach(function (b) { b.setAttribute("aria-selected", "false"); });
+              btn.setAttribute("aria-selected", "true");
+              var section = tablist.closest(".view");
+              section.querySelectorAll(".tab-panel").forEach(function (p) {
+                p.classList.toggle("active", p.id === btn.getAttribute("data-tab"));
+              });
+            });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

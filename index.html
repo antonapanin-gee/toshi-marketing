@@ -86,6 +86,7 @@
       }
       .project-card.sleep .p-emoji { background: var(--teal-dim); }
       .project-card.gym .p-emoji { background: var(--yellow-dim); }
+      .project-card.viral .p-emoji { background: rgba(255,70,70,0.14); }
       .project-card h3 { margin: 0 0 4px; font-size: 21px; font-weight: 800; }
       .project-card .handles { color: var(--muted); font-size: 13.5px; font-weight: 600; margin: 0 0 14px; }
       .project-card .handles span { white-space: nowrap; }
@@ -439,6 +440,23 @@
               <span class="go" aria-hidden="true">→</span>
             </div>
           </button>
+          <button class="project-card viral" id="card-viral" type="button" data-open="view-viral">
+            <div class="p-emoji" aria-hidden="true">▶️</div>
+            <h3>Viral Shorts</h3>
+            <p class="handles"><span>YouTube «Белым по чёрному»</span> · <span>@Belim-po-chernomo</span></p>
+            <!-- VIRAL_STATS_CARD_START -->
+            <div class="mini-stats">
+              <div class="ms"><b>0</b><small>подписчиков YT</small></div>
+              <div class="ms"><b>87</b><small>просмотров Shorts</small></div>
+              <div class="ms"><b>1</b><small>видео</small></div>
+            </div>
+            <div class="status-line">
+              <span class="dot live" aria-hidden="true"></span>
+              <span>Обновлено 9 декабря 2026, 09:33 EST</span>
+              <span class="go" aria-hidden="true">→</span>
+            </div>
+            <!-- VIRAL_STATS_CARD_END -->
+          </button>
         </div>
 
         <div id="home-team">
@@ -465,7 +483,7 @@
             <div class="avatar grey" aria-hidden="true">A</div>
             <div>
               <h4>Администратор</h4>
-              <p>Доступ ко всем проектам пространства: «Сон по науке» и GEE GYM.</p>
+              <p>Доступ ко всем проектам пространства: «Сон по науке», GEE GYM и Viral Shorts.</p>
             </div>
             <span class="role-tag grey">Все проекты</span>
           </div>
@@ -906,6 +924,62 @@
         <footer class="dash-footer"><span class="dot" aria-hidden="true"></span>Данные обновляются при ежедневной проверке статистики</footer>
       </section>
 
+      <!-- ================= PROJECT 3: VIRAL SHORTS ================= -->
+      <section class="view" id="view-viral">
+        <button class="back-btn" type="button" data-open="view-home">← Все проекты</button>
+        <div class="dash-head">
+          <h2>▶️ Viral Shorts</h2>
+          <p class="sub">YouTube <b>«Белым по чёрному»</b> · <b>@Belim-po-chernomo</b> · статистика обновлена <b>9 декабря 2026, 09:33 EST</b></p>
+        </div>
+
+        <!-- VIRAL_STATS_START -->
+        <div class="kpis" style="margin-top:20px">
+          <div class="kpi">
+            <p class="k-label">Подписчики канала</p>
+            <p class="k-value">0</p>
+            <p class="k-delta">канал создан 9 декабря 2026</p>
+          </div>
+          <div class="kpi">
+            <p class="k-label">Просмотры канала</p>
+            <p class="k-value">0</p>
+            <p class="k-delta">по данным YouTube API; может отставать</p>
+          </div>
+          <div class="kpi">
+            <p class="k-label">Видео</p>
+            <p class="k-value">1</p>
+            <p class="k-delta">первый Shorts опубликован</p>
+          </div>
+          <div class="kpi">
+            <p class="k-label">Просмотры Shorts</p>
+            <p class="k-value">87</p>
+            <p class="k-delta">сумма по известным роликам</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Shorts</h3>
+          <p class="p-sub">Каждый ролик: дата, просмотры, лайки и комментарии. Обновлено 9 декабря 2026, 09:33 EST.</p>
+          <table class="users-table">
+            <thead>
+              <tr><th scope="col">Ролик</th><th scope="col">Дата</th><th scope="col">Просмотры</th><th scope="col">Лайки</th><th scope="col">Комментарии</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://youtube.com/shorts/ieLF5EeF1io" target="_blank" rel="noopener" style="color:inherit">Амаряна отменяют за старую шутку. Справедливо или перебор?</a></td>
+                <td>9 дек 2026, 08:36 EST</td>
+                <td>87</td>
+                <td>0</td>
+                <td>0</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="body" style="margin-top:14px">Канал: <a href="https://www.youtube.com/@Belim-po-chernomo" target="_blank" rel="noopener" style="color:var(--teal)">youtube.com/@Belim-po-chernomo</a></p>
+        </div>
+        <!-- VIRAL_STATS_END -->
+
+        <footer class="dash-footer"><span class="dot" aria-hidden="true"></span>Данные YouTube обновляются при ежедневной проверке статистики</footer>
+      </section>
+
       <!-- ================= ADMIN ================= -->
       <section class="view" id="view-admin">
         <button class="back-btn" type="button" data-open="view-home">← Все проекты</button>
@@ -1016,7 +1090,7 @@
 
         function showView(id) {
           if (currentUser) {
-            if (currentUser.role === "manager" && (id === "view-sleep" || id === "view-admin")) {
+            if (currentUser.role === "manager" && (id === "view-sleep" || id === "view-viral" || id === "view-admin")) {
               id = "view-gym";
             }
             if (id === "view-admin" && currentUser.role !== "admin") {
@@ -1034,6 +1108,7 @@
           document.getElementById("session-role").textContent = currentUser.roleLabel;
           document.getElementById("session-avatar").textContent = currentUser.name.charAt(0).toUpperCase();
           document.getElementById("card-sleep").classList.toggle("is-hidden", isManager);
+          document.getElementById("card-viral").classList.toggle("is-hidden", isManager);
           document.getElementById("home-team").classList.toggle("is-hidden", isManager);
           document.getElementById("home-admin-entry").classList.toggle("is-hidden", !isAdmin);
           document.getElementById("btn-admin-nav").classList.toggle("is-hidden", !isAdmin);
@@ -1123,7 +1198,7 @@
           }
           auError.hidden = true;
           var roleText = role === "admin" ? "Администратор" : "Менеджер GEE GYM";
-          var projectsText = role === "admin" ? "Все проекты («Сон по науке», GEE GYM)" : "Только GEE GYM";
+          var projectsText = role === "admin" ? "Все проекты («Сон по науке», GEE GYM, Viral Shorts)" : "Только GEE GYM";
           var lines = [
             "Заявка на добавление пользователя — Toshi Marketing",
             "Имя: " + (name || "—"),
